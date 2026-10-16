@@ -32,7 +32,7 @@ When Clayo crashes, it writes the exception to `%LOCALAPPDATA%\Clayo\crash.log` 
 
 **The pane shows `[shell exited]`.** The PowerShell in that pane ended (you typed `exit`, or it crashed). Close the pane with **✕** and open the session again.
 
-**The status light is wrong.** Status is read from the output alone: "Do you want to" means needs you, "API Error:" means an error, sustained output means running, and 1.5 s of quiet means done. A prompt worded differently won't show as needs you. A needs-you or error light stays until output picks up again.
+**The status light is wrong.** Status is read from the output alone: "Do you want to" means needs you, "API Error:" means an error, sustained output means running, and 1.5 s of quiet means done. A prompt worded differently won't show as needs you. A needs-you or error light stays until you type in the pane. Arrow keys alone don't count, as they only move the choice. ConPTY sends the spaces in a prompt as cursor moves, and Clayo turns them back into spaces before matching.
 
 **Ctrl+C cleared my input instead of copying.** Ctrl+C copies only when there is a selection in the terminal; otherwise it is the usual interrupt. Select first, then Ctrl+C.
 

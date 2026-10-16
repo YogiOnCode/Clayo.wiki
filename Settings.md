@@ -2,7 +2,7 @@
 
 Open Settings from the gear at the bottom of the sidebar › **Settings…**, or press **Ctrl+,** (outside a terminal). It takes the terminal side's place; your sessions keep running behind it. Close it with **✕** or **Esc**, or by picking a session.
 
-Settings has two pages, **General** and **Status bar**. **Agents** and **Island** are listed in the nav but greyed out: they're coming later.
+Settings has the pages **General**, **Status bar**, **Security** and **Island**. **Agents** in the nav opens the setup window.
 
 The UI is `SettingsPane.xaml(.cs)`. Defaults are in `ClayoSettings.cs`.
 
@@ -85,9 +85,51 @@ A tick whose every placement is off keeps its state but greys out, and the group
 
 The two ticks are greyed out while the threshold is Off.
 
+## Security
+
+"What sessions Clayo starts have to ask you before they do it."
+
+**Off by default.** Nothing here changes how a session behaves until you switch a card on.
+
+### Agents
+
+| Row | What it does |
+|---|---|
+| **Claude Code** | Not a switch. Clayo's ask rules go in the `--settings` file it passes to each Claude pane, so they apply only to sessions Clayo starts. |
+| **Also apply to Codex** | Off by default. Codex can't take rules per session, so turning it on writes `<CODEX_HOME>\rules\clayo.rules`, which Codex also reads outside Clayo. It asks once first: "Also ask in Codex?" (Esc cancels). Turning it off deletes the file. |
+
+The box is hidden when only Claude is set up.
+
+### Ask before
+
+One card per kind of action. Each card has a switch, a state (*Off*, *On*, *On · 6 of 8*) and a chevron that shows its rules. Turning a card on starts with every rule ticked. Turning it off keeps your ticks, greyed out, for when you turn it back on. There is one card so far:
+
+**Publishing**: "Pushing, tags, releases, anything that changes GitHub."
+
+| Rule | Covers |
+|---|---|
+| Push code | `git push` |
+| Tags | `git tag`: making or moving a version tag |
+| Releases | `gh release`: drafting or publishing one |
+| Merge pull requests | `gh pr merge` |
+| Repo settings | Renaming, deleting, rulesets |
+| Secrets | `gh secret` |
+| Workflows | `gh workflow`: running or turning one on or off |
+| Other GitHub changes | `gh api` calls that write. Codex can only match the start of a command, so for Codex it asks before every `gh api` call. |
+
+The **CC** and **CX** chips on each row show which agent gets the rule; hover one to see what that agent does.
+
+- Changes apply to sessions you start from then on. Open panes keep the rules they started with.
+- A session you start outside Clayo, in another terminal, is not covered, except Codex once Also apply to Codex is on.
+- Clayo never writes your own `~/.claude/settings.json` or your other Codex rules files, and never loosens a rule you wrote. Unticking only takes Clayo's own rule away.
+
+### Your own rules
+
+Read-only. These are the `allow`, `ask` and `deny` rules from `~/.claude/settings.json`, and the `prefix_rule` lines from your Codex rules files (all but `clayo.rules`). The section is collapsed to a count per agent. Expand it to see the rules, with **Open file** to edit them in your editor. Where one of yours overlaps a Clayo rule, the row says what happens, for example "Push code still asks first" (in Claude, ask wins over allow). A repo's own `.claude/settings.json` applies too but isn't listed.
+
 ## Where settings are stored
 
-Everything on the Status bar page is saved as you change it, to `%LOCALAPPDATA%\Clayo\settings.json`:
+Everything on the Status bar and Security pages is saved as you change it, to `%LOCALAPPDATA%\Clayo\settings.json`:
 
 ```json
 {
@@ -102,13 +144,18 @@ Everything on the Status bar page is saved as you change it, to `%LOCALAPPDATA%\
   "reserveAt": 0,
   "reserveFiveHour": true,
   "reserveSevenDay": true,
-  "theme": "numbers"
+  "theme": "numbers",
+  "askGroupsOn": [],
+  "askOff": [],
+  "alsoForCodex": false
 }
 ```
 
 - Each key is read on its own. A missing key, a value of the wrong type, a `reserveAt` other than 0, 70, 80 or 90, or a theme that isn't one of the four falls back to that key's default. Unknown keys are ignored.
 - A missing, unreadable or broken file means all defaults. Settings are never a reason for Clayo not to start.
 - The file is written beside itself and swapped in, so a crash mid-write loses nothing.
+
+`askGroupsOn` lists the Security cards that are on, so a card added later starts off. `askOff` lists the rules you unticked, so a rule added to a card starts ticked.
 
 Start at login is the exception: it lives in the Run key, as above.
 
