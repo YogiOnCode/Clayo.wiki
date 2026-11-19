@@ -1,16 +1,16 @@
 # Roadmap
 
-What's planned, and what's parked. Nothing on this page is in `main` yet.
+What's planned, and what's parked. Nothing on this page is in a release yet. What has shipped is on [[Features]].
 
 ## Coming
 
-**Prebuilt Release zips.** Download, unzip, run, without building from source. Until then, see [[Install]].
+**Continue in another agent.** Start a session in Claude Code and carry on in Codex, or the other way round, without explaining it all again. One click: Clayo writes down where the work stands, opens the other agent in the same folder, and the new session sits under the old one.
 
-**A first-run setup window.** One screen before Clayo opens that finds Claude Code and Codex (on your `PATH` and in the usual install folders), says whether each is installed and signed in, and offers Install, Sign in or Locate…, plus Start at login and adding `clayo` to your `PATH`. It is being built on a branch.
+**Local models.** Run a Claude Code or Codex session on a model on your own PC. Clayo says which models will run well on it, downloads the one you pick, and starts sessions on it. The sidebar, the island and everything else work the same.
 
-**Codex support.** Codex sessions in the sidebar next to Claude Code ones, with new, resume and branch, and a status strip, like Claude Code sessions. The **Agents** page in [[Settings]], shown as "Later" today, is where you'll choose which agents Clayo can start.
+**Clayo on Mac.** One codebase for Windows and macOS, both built and tested on every pull request. The Windows app keeps shipping as it is until the new one matches it.
 
-**Island settings.** The **Island** page in [[Settings]], shown as "Later" today: "Where it sits, what it announces, how long notices stay."
+**"Hey Clayo".** Say it and the island drops down and says hi. Off by default; nothing is recorded, saved or sent.
 
 ## Ideas still on the list
 

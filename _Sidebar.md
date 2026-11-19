@@ -1,10 +1,12 @@
 **[[Home]]**
 
 **Using Clayo**
+- [[Features]]
 - [[Install]]
 - [[Sessions and Branching]]
 - [[The Island]]
 - [[Status Bar and Limits]]
+- [[Pages]]
 - [[Settings]]
 - [[Troubleshooting]]
 
