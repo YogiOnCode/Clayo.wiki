@@ -2,7 +2,7 @@
 
 Open Settings from the gear at the bottom of the sidebar › **Settings…**, or press **Ctrl+,** (outside a terminal). It takes the terminal side's place; your sessions keep running behind it. Close it with **✕** or **Esc**, or by picking a session.
 
-Settings has the pages **General**, **Status bar**, **Security** and **Island**. **Agents** in the nav opens the setup window.
+Settings has the pages **General**, **Status bar**, **Security**, **Island** and **Pages**. **Agents** in the nav opens the setup window.
 
 The UI is `SettingsPane.xaml(.cs)`. Defaults are in `ClayoSettings.cs`.
 
@@ -126,6 +126,16 @@ The **CC** and **CX** chips on each row show which agent gets the rule; hover on
 ### Your own rules
 
 Read-only. These are the `allow`, `ask` and `deny` rules from `~/.claude/settings.json`, and the `prefix_rule` lines from your Codex rules files (all but `clayo.rules`). The section is collapsed to a count per agent. Expand it to see the rules, with **Open file** to edit them in your editor. Where one of yours overlaps a Clayo rule, the row says what happens, for example "Push code still asks first" (in Claude, ask wins over allow). A repo's own `.claude/settings.json` applies too but isn't listed.
+
+## Pages
+
+### Theme
+
+How the pages your agents make look: one of five themes, each light and dark. Every page follows, new or old: beside the terminal, in Present and in a PDF or PNG.
+
+### Public links
+
+Shows whether you're signed in to the **Clayo Pages** GitHub App, which public links use and which can reach your gists and nothing else. **Disconnect** signs out on this PC and opens GitHub, where you can revoke the app. Links already made keep working. See [[Pages]].
 
 ## Where settings are stored
 

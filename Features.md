@@ -3,6 +3,18 @@
 Everything Clayo does, newest first, each with a short demo. The details are on the page linked
 under each one.
 
+## Public links sign in to Clayo Pages
+
+*1.2.0*
+
+The first time you share a page as a public link, Clayo shows a code: paste it on GitHub and
+approve **Clayo Pages**, which can reach your gists and nothing else. Your `gh` or Git login is
+never used. **Settings › Pages › Public links › Disconnect** signs out.
+
+![Share › Create public link, the code, approving Clayo Pages on GitHub, and the link copied](images/pages-signin.gif)
+
+Details: [Pages › Share](Pages).
+
 ## Pages
 
 *1.1.0*
