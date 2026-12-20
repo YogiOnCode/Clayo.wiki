@@ -3,6 +3,19 @@
 Everything Clayo does, newest first, each with a short demo. The details are on the page linked
 under each one.
 
+## Voice input
+
+*1.3.0*
+
+Speak a prompt instead of typing it. **Ctrl+Alt+V** from any app, or the microphone in a
+session's header: the island shows your words as you say them, and they land in the
+session's prompt, not sent. Speech is turned into text on your PC; nothing you say is sent
+anywhere or kept. Turn it on in **Settings › Voice** and download the speech model once.
+
+![Ctrl+Alt+V: the island listens, and the words land in the session's prompt](images/voice.gif)
+
+Details: [Claude Code and Codex › Voice](https://github.com/YogiOnCode/Clayo/blob/main/docs/AGENTS.md#voice).
+
 ## Public links sign in to Clayo Pages
 
 *1.2.0*
